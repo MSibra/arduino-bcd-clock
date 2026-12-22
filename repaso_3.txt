@@ -1,0 +1,78 @@
+unsigned long time; // empieza a contar el tiempo desde aqui
+void setup() {
+  begin(9600);
+}
+
+void loop() {
+  Serial.print("Time: ");
+  time=millis(); // tiempo pasado desde que se declaró la variable time
+  Serial.println(time);
+  delay(1000); //espera 1 segundo para mandar la info al arduino
+}
+
+-----------------------------------------
+
+
+unsigned long time;
+int T=1000;
+long tiempo_transcurrido;
+long tiempo_anterior=millis();
+void setup() 
+{
+  Serial.begin(9600);
+  long tiempo_transcurrido=time;
+}
+void tiempo(void){
+    tiempo_transcurrido=tiempo_anterior+1;
+    tiempo_anterior=millis();
+    return;
+}
+void loop()
+{
+if( millis()>=tiempo_anterior+T)// tiempo anterior deja de ser 0
+{
+tiempo();
+}
+Serial.print("Time ");
+Serial.println(tiempo_transcurrido);
+tiempo_anterior=tiempo_transcurrido;
+delay(1000);
+}
+
+-------------------------
+
+
+unsigned long time;
+int T=1000;
+long tiempo_transcurrido;
+long tiempo_anterior=millis();
+void setup() 
+{
+  Serial.begin(9600);
+  long tiempo_transcurrido=time;
+  int minutos=0;
+}
+void tiempo(void){
+    tiempo_transcurrido=tiempo_anterior+1;
+    tiempo_anterior=millis();
+    return;
+}
+void loop()
+{
+if( millis()>=tiempo_anterior+T)// tiempo anterior deja de ser 0
+{
+tiempo();
+}
+if(tiempo_transcurrido==60)
+{
+  tiempo_transcurrido=millis();
+  minutos+=1;
+}
+Serial.print("Time ");
+Serial.println(tiempo_transcurrido);
+Serial.print("Minutos ");
+Serial.println(minutos);
+tiempo_anterior=tiempo_transcurrido;
+
+delay(1000);
+}

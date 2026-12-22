@@ -1,0 +1,13 @@
+build/
+*.hex
+*.elf
+*.o
+*.a
+*.eep
+*.bin
+*.exe
+*.zip
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

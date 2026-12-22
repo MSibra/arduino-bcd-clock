@@ -1,0 +1,165 @@
+-----matriz_2x3------
+
+int f;
+int c;
+int B[][];
+void setup()
+{  
+}
+
+void loop() 
+{
+  Serial.println("");
+  Serial.println("Nº de f :");
+  Serial.println("Nº de c :");
+  while(Serial.avaiable()==0)
+  {
+    
+  }
+  int f= Serial.read();
+  int c=Serial.read();
+  B[f][c];
+  for(int i=0;i<f;i++)
+  {
+    for(int j=0;i<c;i++)
+    {
+      Serial.print(B[i][j];
+    }
+  }
+  
+}
+
+------op_string_1---------------
+
+char buffer[60];
+int num=1234;
+unsigned long lnum=126345;
+char str[]="strings";
+void setup()
+{  
+Serial.begin(9600);
+}
+
+void loop() 
+{
+Serial.println("");
+sprintf(buffer,"prueba de ent: %d, largos %d y cadenas %s ",num,lnum,str);
+Serial.print(buffer);
+}
+
+------------------op_string_2-------
+
+char s[20];
+float pi = PI;
+void setup()
+{  
+Serial.begin(9600);
+Serial.print("El valor de PI es: ");
+Serial.println(dtostrf(pi,6,4,s));
+}
+
+void loop() 
+{
+
+}
+
+---------operaciones_ejercicio------
+
+int a,b;
+char buffer[60];
+void setup()
+{  
+Serial.begin(9600);
+Serial.println("Este programa muestra el uso de las 4 reglas\n\n");
+Serial.println("Escriba 2 numeros enteros separados por un espacio :");
+while(Serial.available()==0)
+{
+  
+}
+a=Serial.parseInt();
+b=Serial.parseInt();
+sprintf(buffer," %d %d",a,b);
+Serial.println(buffer);
+sprintf(buffer," %d + %d = %d",a,b,(a+b));
+Serial.println(buffer);
+sprintf(buffer," %d - %d= %d",a,b,(a-b));
+Serial.println(buffer);
+sprintf(buffer," %d * %d = %d",a,b,(a*b));
+Serial.println(buffer);
+sprintf(buffer," %d / %d = %d ",a,b,(a/b));
+Serial.println(buffer);
+Serial.print("Terminación normal del programa.\n\n");
+return;
+}
+
+void loop() 
+{
+
+}
+
+---------ejercicio_if------
+
+int a,b;
+int i=0;
+char s[20];
+void setup()
+{  
+Serial.begin(9600);
+Serial.println("");
+Serial.println("Este programa muestra el uso de las 4 reglas\n\n");
+Serial.println("Escriba 2 numeros enteros separados por un espacio :");
+}
+
+void loop() 
+{
+if(Serial.available()>0)
+{
+  char recievedChar = Serial.read();
+  Serial.print("recibido: ");Serial.println(recievedChar);
+  s[i]=recievedChar;
+  i+=1;
+}
+
+}
+
+---------numeroenteroesprimo----------
+
+int a;
+int i=0;
+char s[20];
+void setup()
+{  
+Serial.begin(9600);
+
+}
+
+void loop() 
+{
+Serial.println("");
+Serial.println("numero: ");
+while(Serial.available()==0)
+{
+  
+}
+a=Serial.parseInt();
+int d=0;
+int e;
+for(i=1;i<a;i=i+1)
+{
+  if(a%i==0)
+  {
+    d=d+1;
+  }
+   
+}
+if(e>0)
+{
+  Serial.println("El numero es primo");
+}
+else
+{
+  Serial.println("El numero no es primo");
+}
+}
+
+----------

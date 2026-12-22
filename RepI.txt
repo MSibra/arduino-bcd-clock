@@ -1,0 +1,24 @@
+void setup() {
+  // put your setup code here, to run once:
+  begin(9600);
+  Serial.println("P R O G R A M A  A R D U I N O");
+  int a; int b; int c; int d; int e
+  const double aa= 2.90; const double bb=3.90; const double cc=9.90; const double dd=1.50; const double ee=2.50;
+}
+void loop() {
+Serial.println("Este programa calcula la cuenta de un restaurante\n\n"");
+Serial.println("Inidique los productos consumidos:/n/n1.Sandwich/n 2.Hamburguesa/n 3.Pizza/n 4.Refresco/n 5.Cerveza/n"); ");
+while (Serial.available()==0)
+{ // espera a que el usuario escriba algo
+}
+Serial.read();
+Serial.scanf("%d %d %d %d %d", &a, &b, &c, &d, &e);
+Serial.printf("%d sandwich/es %d hamburguesa/s %d pizza/s %d refresco/s %d cerveza/s",a,b,c,d,e)
+double r1=aa*a;double r2=bb*b;double r3=cc*c;double r4=dd*d;double r4=ee*e;
+Serial.printf("%d sandwich/es /t %d /t %d",&a,&aa,&r1);
+Serial.printf("%d hamburguesa/s /t %d /t %d",&b,&bb,&r2);
+Serial.printf("%d pizza/s /t %d /t %d",&c,&cc,&r3);
+Serial.printf("%d refresco/s /t %d /t %d",&d,&dd,&r4);
+Serial.printf("%d cerveza/s /t %d /t %d",&e,&ee,&r5);
+double rt =r1+r2+r3+r4+r5;
+Serial.printf("T O T A L /t /t %d",&rt);

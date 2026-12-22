@@ -1,0 +1,588 @@
+
+unsigned long time;
+int T=1000;
+long tiempo_transcurrido;
+long tiempo_anterior=millis();
+void setup() 
+{
+  Serial.begin(9600);
+  long tiempo_transcurrido=time;
+  int minutos=0;
+  int horas=0;
+}
+void tiempo(void){
+    tiempo_transcurrido=tiempo_anterior+1;
+    tiempo_anterior=millis();
+    return;
+}
+void loop()
+{
+if( millis()>=tiempo_anterior+T)// tiempo anterior deja de ser 0
+{
+tiempo();
+}
+if(tiempo_transcurrido==60)
+{
+  tiempo_transcurrido=millis();
+  minutos+=1;
+}
+if(minutos==60)
+{
+  tiempo_transcurrido=millis();
+  minutos=0;
+  horas=+1;
+}
+Serial.print("Segundo ");
+Serial.println(tiempo_transcurrido);
+Serial.print("Minutos ");
+Serial.println(minutos);
+Serial.print("Horas ");
+Serial.println(horas);
+tiempo_anterior=tiempo_transcurrido;
+delay(1000);
+}
+
+------------------------------------
+
+
+unsigned long time;
+int T=1000;
+long tiempo_transcurrido;
+long tiempo_anterior=millis();
+void setup() 
+{
+  Serial.begin(9600);
+  long tiempo_transcurrido=time;
+  int minutos=0;
+  int horas=0;
+}
+void tiempo(void){
+    tiempo_transcurrido=tiempo_anterior+1;
+    tiempo_anterior=millis();
+    return;
+}
+void minuto(void)
+{
+  tiempo_transcurrido=millis();
+  minutos+=1;
+}
+void hora(void)
+{
+  tiempo_transcurrido=millis();
+  minutos=0;
+  horas=+1;
+}
+void muestra(void)
+{
+  Serial.print("Segundo ");
+  Serial.println(tiempo_transcurrido);
+  Serial.print("Minutos ");
+  Serial.println(minutos);
+  Serial.print("Horas ");
+  Serial.println(horas);
+  tiempo_anterior=tiempo_transcurrido;
+}
+void loop()
+{
+if( millis()>=tiempo_anterior+T)// tiempo anterior deja de ser 0
+{
+  tiempo();
+}
+if(tiempo_transcurrido==60)
+{
+  minuto();
+}
+if(minutos==60)
+{
+  hora();
+}
+muestra();
+delay(1000);
+}
+
+--------------------------------------
+
+
+unsigned long time;
+int T=1000;
+long tiempo_transcurrido;
+long tiempo_anterior=millis();
+void setup() 
+{
+  Serial.begin(9600);
+  long tiempo_transcurrido=time;
+  int minutos=0;
+  int horas=0;
+  int minutos1=0;
+  byte dig[]={10,13,12,11};
+  byte dig1[]={6,9,8,7};
+  byte dig2[]={2,5,4,7};
+  byte dig3[]={A3,A0,A1,A2};
+  byte c[]={ax=0,bx=0,cx=0,dx=0};
+  byte c1[]={a1=0,b1=0,c1=0,d1=0};
+  byte c2[]={a2=0,b2=0,c2=0,d2=0};
+  byte c3[]={a3=0,b3=0,c3=0,d3=0};
+  int d3=0,d4=0;
+  declaraout();
+  muestradig();
+
+}
+void tiempo(void){
+    tiempo_transcurrido=tiempo_anterior+1;
+    tiempo_anterior=millis();
+    d4= int(tiempo_transcurrido);
+    bcd(c3[],d4);
+    if(d4>9)
+    {
+      d4=0;
+      d3=+1;
+      bcd(c2[],d3);
+    }
+    return;
+}
+void minuto(void)
+{
+  tiempo_transcurrido=millis();
+  minutos+=1;
+  if(minutos>9)
+  {
+    minutos=0;
+    minutos1=+1;
+  }
+  bcd(c2[],minutos1);
+  bcd(c1[],minutos);  
+}
+void hora(void)
+{
+  tiempo_transcurrido=millis();
+  minutos=0;
+  horas=+1;
+}
+void bcd(int var,byte x[]={a,b,c,d})
+{
+  switch(var)
+  {
+  case 0:
+  x={0,0,0,0}
+  break;  
+  case 1:
+  x={0,0,0,1}
+  break;
+  case 2:
+  x={0,0,1,0}
+  break;
+  case 3:
+  x={0,0,1,1}
+  break;
+  case 4:
+  x={0,1,0,0}
+  break;
+  case 5:
+  x={0,1,0,1}
+  break;
+  case 6:
+  x={0,1,1,0}
+  break;
+  case 7:
+  x={0,1,1,1}
+  break;
+  case 8:
+  x={1,0,0,0}
+  break;
+  case 9:
+  x={1,0,0,1}
+  break;
+  }
+  return;
+}
+void muestra(void)
+{
+  Serial.print("Segundo ");
+  Serial.println(tiempo_transcurrido);
+  Serial.print("Minutos ");
+  Serial.println(minutos);
+  Serial.print("Horas ");
+  Serial.println(horas);
+  tiempo_anterior=tiempo_transcurrido;
+}
+void declaraout(void)
+{
+  for(i=0;i<4,i++)
+  {
+    pinMode(dig[i],OUTPUT);
+  }
+  for(i=0;i<4,i++)
+  {
+    pinMode(dig1[i],OUTPUT);
+  }
+  for(i=0;i<4,i++)
+  {
+    pinMode(dig2[i],OUTPUT);
+  }
+  for(i=0;i<4,i++)
+  {
+    pinMode(dig3[i],OUTPUT);
+  }
+  return;
+}
+void muestradig(void)
+{
+  for(i=0;i<4,i++)
+  {
+    int val= c[i];
+    if(val==0)
+    {
+      Serial.digitalWrite(dig[i],LOW);
+    }
+    else
+    {
+      Serial.digitalWrite(dig[i],HIGH);
+    }
+  }
+    for(i=0;i<4,i++)
+  {
+    int val= c1[i];
+    if(val==0)
+    {
+      Serial.digitalWrite(dig1[i],LOW);
+    }
+    else
+    {
+      Serial.digitalWrite(dig1[i],HIGH);
+    }
+  }
+    for(i=0;i<4,i++)
+  {
+    int val= c2[i];
+    if(val==0)
+    {
+      Serial.digitalWrite(dig2[i],LOW);
+    }
+    else
+    {
+      Serial.digitalWrite(dig2[i],HIGH);
+    }
+  }
+    for(i=0;i<4,i++)
+  {
+    int val= c3[i];
+    if(val==0)
+    {
+      Serial.digitalWrite(dig3[i],LOW);
+    }
+    else
+    {
+      Serial.digitalWrite(dig3[i],HIGH);
+    }
+    return;
+}
+void loop()
+{
+if( millis()>=tiempo_anterior+T)// tiempo anterior deja de ser 0
+{
+  tiempo();
+}
+if(tiempo_transcurrido==60)
+{
+  minuto();
+}
+if(minutos==60)
+{
+  hora();
+}
+muestra();
+muestradig();
+delay(1000);
+}
+
+-----------------------------------------------------------------------------
+
+
+unsigned long time;
+int T=1000;
+long tiempo_transcurrido;
+long tiempo_anterior=millis();
+byte ax,bx,cx,dx,a1,b1,c1,d1,a2,b2,c2,d2,a3,b3,c3,d3;
+byte dig[3]={10,13,12,11};
+byte dig1[]={6,9,8,7};
+byte dig2[]={2,5,4,7};
+byte dig3[]={3,0,1,2};
+byte c[]={ax,bx,cx,dx};
+byte ca[]={a1,b1,c1,d1};
+byte cb[]={a2,b2,c2,d2};
+byte cc[]={a3,b3,c3,d3};
+byte minutos;
+byte horas;
+byte minutos1;
+void setup() 
+{
+  Serial.begin(9600);
+  tiempo_transcurrido=time;
+  minutos=0;
+  horas=0;
+  minutos1=0;
+  c[]={ax=0,bx=0,cx=0,dx=0};
+  ca[]={a1=0,b1=0,c1=0,d1=0};
+  cb[]={a2=0,b2=0,c2=0,d2=0};
+  cc[]={a3=0,b3=0,c3=0,d3=0};
+  declaraout();
+  muestradig();
+
+}
+void tiempo(void){
+    tiempo_transcurrido=tiempo_anterior+1;
+    tiempo_anterior=millis();
+    byte d4= byte(tiempo_transcurrido);
+    bcd(cc[],d4);
+    if(d4>9)
+    {
+      d4=0;
+      d3=+1;
+      bcd(cb[],d3);
+    }
+    return;
+}
+void minuto(void)
+{
+  tiempo_transcurrido=millis();
+  minutos+=1;
+  if(minutos>9)
+  {
+    minutos=0;
+    minutos1=+1;
+  }
+  bcd(cb[],minutos1);
+  bcd(ca[],minutos);  
+}
+void hora(void)
+{
+  tiempo_transcurrido=millis();
+  minutos=0;
+  horas=+1;
+}
+void bcd(byte x[]={a,b,c,d},byte var)
+{
+  switch(var)
+  {
+  case 0:
+  x={0,0,0,0}
+  break;  
+  case 1:
+  x={0,0,0,1}
+  break;
+  case 2:
+  x={0,0,1,0}
+  break;
+  case 3:
+  x={0,0,1,1}
+  break;
+  case 4:
+  x={0,1,0,0}
+  break;
+  case 5:
+  x={0,1,0,1}
+  break;
+  case 6:
+  x={0,1,1,0}
+  break;
+  case 7:
+  x={0,1,1,1}
+  break;
+  case 8:
+  x={1,0,0,0}
+  break;
+  case 9:
+  x={1,0,0,1}
+  break;
+  }
+  return;
+}
+void muestra(void)
+{
+  Serial.print("Segundo ");
+  Serial.println(tiempo_transcurrido);
+  Serial.print("Minutos ");
+  Serial.println(minutos);
+  Serial.print("Horas ");
+  Serial.println(horas);
+  tiempo_anterior=tiempo_transcurrido;
+}
+void declaraout(void)
+{
+  for(i=0;i<4,i++)
+  {
+    pinMode(dig[i],OUTPUT);
+  }
+  for(i=0;i<4,i++)
+  {
+    pinMode(dig1[i],OUTPUT);
+  }
+  for(i=0;i<4,i++)
+  {
+    pinMode(dig2[i],OUTPUT);
+  }
+  for(i=0;i<4,i++)
+  {
+    pinMode(dig3[i],OUTPUT);
+  }
+  return;
+}
+void muestradig(void)
+{
+  for(i=0;i<4,i++)
+  {
+    byte val= c[i];
+    if(val==0)
+    {
+      Serial.digitalWrite(dig[i],LOW);
+    }
+    else
+    {
+      Serial.digitalWrite(dig[i],HIGH);
+    }
+  }
+    for(i=0;i<4,i++)
+  {
+    byte val= ca[i];
+    if(val==0)
+    {
+      Serial.digitalWrite(dig1[i],LOW);
+    }
+    else
+    {
+      Serial.digitalWrite(dig1[i],HIGH);
+    }
+  }
+    for(i=0;i<4,i++)
+  {
+    byte val= cb[i];
+    if(val==0)
+    {
+      Serial.digitalWrite(dig2[i],LOW);
+    }
+    else
+    {
+      Serial.digitalWrite(dig2[i],HIGH);
+    }
+  }
+    for(i=0;i<4,i++)
+  {
+    byte val= cc[i];
+    if(val==0)
+    {
+      Serial.analogWrite(dig3[i],LOW);
+    }
+    else
+    {
+      Serial.digitalWrite(dig3[i],HIGH);
+    }
+    return;
+}
+void loop()
+{
+if( millis()>=tiempo_anterior+T)// tiempo anterior deja de ser 0
+{
+  tiempo();
+}
+if(tiempo_transcurrido==60)
+{
+  minuto();
+}
+if(minutos==60)
+{
+  hora();
+}
+muestra();
+muestradig();
+delay(1000);
+}
+
+--------------------------------------------------
+
+int DISa=10;
+int DISb=13;
+int DISc=12;
+int DISd=11;
+
+void setup()
+{
+  
+Serial.begin(9600);
+
+}
+void loop()
+{
+if(millis()>=tiempo_ant+T)
+{
+  seg+=1;
+  tiempo_ant=tiempo_actual;
+}
+  if(seg==5)(seg=0;)
+  display(3);
+}
+
+void display(int num)
+{
+  if(num==0)
+  {
+    digitalWrite(DISa,LOW);
+    digitalWrite(DISb,LOW);
+    digitalWrite(DISc,LOW);
+    digitalWrite(DISd,LOW);
+    
+  }
+  if(num==1)
+  {
+    digitalWrite(DISa,LOW);
+    digitalWrite(DISb,LOW);
+    digitalWrite(DISc,LOW);
+    digitalWrite(DISd,HIGH);
+  }
+  if(num==2)
+  {
+    digitalWrite(DISa,LOW);
+    digitalWrite(DISb,LOW);
+    digitalWrite(DISc,HIGH);
+    digitalWrite(DISd,LOW);
+  }
+  if(num==3)
+  {
+    digitalWrite(DISa,LOW);
+    digitalWrite(DISb,LOW);
+    digitalWrite(DISc,HIGH);
+    digitalWrite(DISd,HIGH);
+  }
+    if(num==4)
+  {
+    digitalWrite(DISa,LOW);
+    digitalWrite(DISb,HIGH);
+    digitalWrite(DISc,LOW);
+    digitalWrite(DISd,LOW);
+  }
+    if(num==5)
+  {
+    digitalWrite(DISa,LOW);
+    digitalWrite(DISb,HIGH);
+    digitalWrite(DISc,LOW);
+    digitalWrite(DISd,HIGH);
+  }
+    if(num==6)
+  {
+    digitalWrite(DISa,LOW);
+    digitalWrite(DISb,HIGH);
+    digitalWrite(DISc,HIGH);
+    digitalWrite(DISd,LOW);
+  }
+    if(num==7)
+  {
+    digitalWrite(DISa,LOW);
+    digitalWrite(DISb,HIGH);
+    digitalWrite(DISc,HIGH);
+    digitalWrite(DISd,HIGH);
+  }
+  if(num==8)
+  {
+  }
+  
+
+}
